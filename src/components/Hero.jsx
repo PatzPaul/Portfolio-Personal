@@ -1,46 +1,49 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-
-import  styles from '../styles';
-import { ComputersCanvas } from './canvas';
-
+import styles from "../styles";
+import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
   return (
-    <section className='relative w-full h-screen mx-auto'>
-    <div className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}><div className='flex flex-col justify-center items-center mt-5'><div className='w-5 h-5 rounded-full bg-[#915eff]'/>
-    <div className='w-1 sm:h-80 h-40 violet-gradient'/>
-    </div>
-    <div>
-      <h1 className={`${styles.heroHeadText} text-white`}> Hi,<span className='text-[#915eff]'>I'm Patz</span></h1>
-    
-    <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-    Bridging the Digital Realm with purpose.
-    </p>
-    </div>
+    <section
+      id="hero"
+      className="max-w-[1180px] mx-auto px-6 pt-16 pb-20 sm:pt-24 sm:pb-20 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center"
+    >
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-2">
+          <span className="wf-dot w-2 h-2 bg-accent" />
+          <span className="font-heading font-semibold text-[12px] tracking-[0.1em] uppercase text-accent-700">
+            Forward Deployed Engineer · DevOps &amp; Infrastructure
+          </span>
+        </div>
 
-    </div>
-    <ComputersCanvas/>
-    
-    <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
-        <a href='#about'>
-          <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className='w-3 h-3 rounded-full bg-secondary mb-1'
-            />
-          </div>
-        </a>
+        <h1 className={styles.heroHeadText}>Patrick Paul Masanja</h1>
+
+        <p className={styles.heroSubText}>
+          I design and run the infrastructure that production businesses
+          depend on — from multi-region AWS to the ERP that tracks 980+
+          assets. Lately, folding ML into the stack.
+        </p>
+
+        <div className="flex gap-3 mt-1.5">
+          <a
+            href="#projects"
+            className="inline-flex items-center justify-center font-heading font-semibold text-sm bg-accent text-white px-5 py-2.5 hover:bg-accent-600 transition-colors"
+          >
+            View Projects
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center font-heading font-semibold text-sm border border-divider text-ink px-5 py-2.5 hover:bg-ink/5 transition-colors"
+          >
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <div className="relative w-full h-[380px] sm:h-[460px]">
+        <ComputersCanvas />
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;

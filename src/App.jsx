@@ -1,31 +1,27 @@
-import { BrowserRouter } from 'react-router-dom';
+import { About, Contact, Experience, Footer, Hero, Navbar, StarsCanvas, Works } from "./components";
+import useIsDark from "./hooks/useIsDark";
+import useInView from "./hooks/useInView";
 
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works,StarsCanvas } from './components';
-
-import { motion } from 'framer-motion';
-
+const IN_VIEW_OPTIONS = { rootMargin: "200px", threshold: 0 };
 
 const App = () => {
-  return <BrowserRouter> 
-  <div className='relative z-0 bg-primary'>
-    <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-  <Navbar/>
-  <Hero/>
-  
-  </div>
-  <About/>
-  <Experience/>
-  <Tech/>
-  <Works/>
-  <Feedbacks/>
-  <div className='relative z-0'>
-    <Contact />
-    <StarsCanvas/>
-  </div>
-  </div>
+  const isDark = useIsDark();
+  const [contactRef, contactInView] = useInView(IN_VIEW_OPTIONS);
 
-  </BrowserRouter>
+  return (
+    <div className="relative z-0 bg-bg text-ink font-body">
+      <Navbar />
+      <Hero />
+      <About />
+      <Experience />
+      <Works />
+      <div ref={contactRef} className="relative z-0">
+        <Contact />
+        {isDark && contactInView && <StarsCanvas />}
+      </div>
+      <Footer />
+    </div>
+  );
 };
+
 export default App;
-
-

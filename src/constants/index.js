@@ -1,198 +1,64 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  fasinii,
-  andela,
-  aws,
-  freelance,
-  carrent,
-  healthcare,
-  metaversus,
-  threejs,
-} from "../assets";
+import { carrent, healthcare } from "../assets";
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "about", title: "About" },
+  { id: "experience", title: "Experience" },
+  { id: "projects", title: "Projects" },
+  { id: "contact", title: "Contact" },
 ];
 
-const services = [
+const skillClusters = [
   {
-    title: "Web Developer",
-    icon: web,
+    index: "01",
+    title: "Cloud & Infra",
+    body: "AWS multi-region, Terraform, pfSense/VPN",
   },
   {
-    title: "React Native Developer",
-    icon: mobile,
+    index: "02",
+    title: "DevOps & Delivery",
+    body: "Docker, GitHub Actions, ECR, CI/CD",
   },
   {
-    title: "Backend Developer",
-    icon: backend,
+    index: "03",
+    title: "Backend & Data",
+    body: "Go/Fiber, FastAPI, NestJS, PostgreSQL",
   },
   {
-    title: "Cloud Practitioner",
-    icon: creator,
-  },
-];
-
-const technologies = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
+    index: "04",
+    title: "ML & Analytics",
+    body: "Expected Loss modelling, DTI analysis",
   },
 ];
 
 const experiences = [
   {
-    title: "Google Cloud Practitioner",
-    company_name: "Google Andela Developer Program - Africa.",
-    icon: andela,
-    iconBg: "#383E56",
-    date: "March 2020 - April 2021",
+    title: "Solutions Architect",
+    company_name: "Baridi Baridi",
+    location: "Dar es Salaam, TZ",
+    date: "Feb 2023 – Present",
     points: [
-      "Andela GADS Program training in three phases under the guidance of various senior Andela developers",
-      "Learned scripting to handle different operations such as launching an infastructure with bash scripts",
-       "Designed and engineered different applications deployed under the Google Cloud Platform",
-      "leveraged different tools in GCP such as Cloudrun, Google Kubernetes Engine.",
+      "Own BaridiOS end to end — a multi-tenant ERP replacing Zoho One, now supporting 980+ assets and 794 customers",
+      "Architected multi-region AWS infrastructure managed as code with Terraform; secured it with pfSense, WAF, and Keycloak",
+      "Found ~$129/month in recoverable AWS spend during a routine infra audit; lead a team of 5+ engineers",
+    ],
+  },
+  {
+    title: "Application Software Developer",
+    company_name: "Fasinii Cars Ltd",
+    location: "Nairobi, KE",
+    date: "Jun 2022 – Jan 2023",
+    points: [
+      "Extended SaaS web applications with React.js, Python, and Golang on a 3-person team",
     ],
   },
   {
     title: "DevOps Practitioner",
-    company_name: "aws",
-    icon: aws,
-    iconBg: "#E6DEDD",
-    date: "June 2022 - Dec 2022",
+    company_name: "AWS Ontario User Group",
+    location: "Remote",
+    date: "Jan 2022 – Jun 2022",
     points: [
-      "Designed and engineered the infrastructure of an ephemeral full-stack micro-blogging platform built and deployed using the Amazon Web Services cloud services",
-      "Generated detailed reports to highlight App performance and usage metrics throughout the project",
-      "Implementing application infastructures with Docker and worked with Docker images to ensure cross-deployments.",
-      "Deployed website under react and flask frameworks to handle interactions between users interacting on the platform",
+      "Deployed a full-stack platform on AWS with Docker for a distributed engineering team",
     ],
-  },
-  {
-    title: "Web Developer",
-    company_name: "Freelance",
-    icon: freelance,
-    iconBg: "#383E56",
-    date: "Jan 2023 - June 2023",
-    points: [
-      "Developed websites and applications for different clients based on requirements.",
-      "Collaborating with clients to create high-quality applications and software products.",
-      "Focused on increasing client site results by tailoring sites to better match SEO semantics while keeping note of customer needs",
-      "Maintained responsive design on client apps to encourage user satisfaction and ensuring cross-browser compatibility.",
-    ],
-  },
-  {
-    title: "Full stack Developer",
-    company_name: "Fasinii LTD",
-    icon: fasinii,
-    iconBg: "#E6DEDD",
-    date: "June 2023 - Present",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-];
-
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Patz proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like PatzPaul does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After PatzPaul optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
   },
 ];
 
@@ -200,66 +66,26 @@ const projects = [
   {
     name: "Car Rent",
     description:
-      "Collaborated in a platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "bootstrap",
-        color: "pink-text-gradient",
-      },
-    ],
+      "Car rental booking platform — search, book, and manage rentals from multiple providers.",
+    tags: ["React", "MongoDB", "Bootstrap"],
     image: carrent,
-    source_code_link: "https://www.fasinii.com/",
+    liveUrl: "https://www.fasinii.com/",
   },
   {
-    name: "Health AI",
+    name: "PyLearn",
+    description: "Browser-based Python IDE — FastAPI + Monaco + Piston API.",
+    tags: ["FastAPI", "Monaco"],
+    image: null,
+    sourceUrl: "https://github.com/PatzPaul/pylearn",
+  },
+  {
+    name: "JamboMedics",
     description:
-      "Web application that enables users to search and diagnose themselves, based on personalized treatment information and pre exesting conditions estimated to determine the best recommendation and for further diagnostics locate available specialists and healthcares based on their current location with the aid of a LLM trained AI Health Jarvis.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "pink-text-gradient",
-      },
-    ],
+      "Symptom & diagnostics assistant with location-based specialist lookup.",
+    tags: ["React", "REST"],
     image: healthcare,
-    source_code_link: "https://github.com/PatzPaul/JamboMedics",
-  },
-  {
-    name: "Metaversus",
-    description:
-      "A comprehensive Meta like platform that allows users to socialize virtually in any preconcieved location of their choosing in the virtual world. hotels,stadiums,betelgeuse's solar region, and casual backalleys you name it with more curated recommendations for popular destinations still to come.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "supabase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: metaversus,
-    source_code_link: "https://metaversus4patz.web.app/job",
+    sourceUrl: "https://github.com/PatzPaul/JamboMedics",
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { skillClusters, experiences, projects };

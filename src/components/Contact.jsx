@@ -1,125 +1,186 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import styles from "../styles";
+import BlueprintCard from "./BlueprintCard";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
+import useInView from "../hooks/useInView";
 
-// template_zxdrdak
-// service_iu4kcqe
-// 756zF94JZbZfdzzhV
+const EMAILJS_SERVICE_ID = "service_iu4kcqe";
+const EMAILJS_TEMPLATE_ID = "template_zxdrdak";
+const EMAILJS_PUBLIC_KEY = "756zF94JZbZfdzzhV";
+
+// Stable reference — passed as an effect dependency in useInView.
+const IN_VIEW_OPTIONS = { rootMargin: "200px", threshold: 0 };
+
+const validate = ({ name, email, message }) => {
+  const errors = { name: "", email: "", message: "" };
+  if (!name.trim()) errors.name = "Please enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = "Enter a valid email.";
+  if (!message.trim()) errors.message = "Say something first.";
+  return errors;
+};
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [globeRef, globeInView] = useInView(IN_VIEW_OPTIONS);
 
   const handleChange = (e) => {
-    const { name, value }= e.target
-setForm({...form, [name]: value})
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
+    const nextErrors = validate(form);
+    setErrors(nextErrors);
+    if (nextErrors.name || nextErrors.email || nextErrors.message) return;
 
-    emailjs.send(
-      'service_iu4kcqe',
-      'template_zxdrdak',
-      {
-        from_name: form.name,
-        to_name: 'Patz',
-        from_email: form.email,
-        to_email:'pathefister@gmail.com',
-        message: form.message,
-      },
-      '756zF94JZbZfdzzhV'     
-    )
-    .then(()=>{ setLoading(false);
-    alert('Thank you. I will get back to you as soon as possible. ');
-  setForm({
-    name: '',
-    email:'',
-    message:'',
-  })
-  }, (error)=> { 
-    setLoading(false)
+    setSending(true);
 
-    console.log(error);
-
-    alert('Something went wrong')
-  })
-
+    emailjs
+      .send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          to_name: "Patrick",
+          from_email: form.email,
+          to_email: "patz.masanja@gmail.com",
+          message: form.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      )
+      .then(
+        () => {
+          setSending(false);
+          setSent(true);
+          setForm({ name: "", email: "", message: "" });
+        },
+        (error) => {
+          setSending(false);
+          console.error(error);
+          setErrors((prev) => ({ ...prev, message: "Something went wrong — try again." }));
+        }
+      );
   };
 
   return (
-    <div className="xl:mt-12 xl:flex-row flex-col-reverse flex gap-10 overflow-hidden">
+    <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
       <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
+        variants={fadeIn("left", "tween", 0.1, 1)}
+        className="bg-bg border border-divider p-6 sm:p-8"
       >
-        <p className={styles.sectionSubText}>GET IN TOUCH</p>
-        <h3 className={styles.sectionHeadText}> Contact</h3>
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-12 flex flex-col gap-8"
-        >
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Name</span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Whats your name?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlinded-none border-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Email</span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Whats your Email?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlinded-none border-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Message</span>
-            <textarea
-              rows="7"
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="Whats would you like to say?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlinded-none border-none font-medium"
-            />
-          </label>
+        <p className={styles.sectionSubText}>Get in touch</p>
+        <h2 className={`${styles.sectionHeadText} mb-5`}>Contact</h2>
 
-          <button
-            type="submit"
-            className="bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl"
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
+        {sent ? (
+          <BlueprintCard className="p-5">
+            <div className="font-heading font-semibold text-ink">Thanks — message sent.</div>
+            <p className="text-[13px] text-neutral-800 opacity-80 mt-1.5">
+              I&apos;ll get back to you shortly.
+            </p>
+          </BlueprintCard>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[12px] text-neutral-700">Your Name</span>
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="What's your name?"
+                className="bg-surface border border-divider px-3 py-2.5 text-sm text-ink placeholder:text-neutral-500 focus:outline-none focus:border-accent"
+              />
+              {errors.name && <span className="text-[11.5px] text-red-600 dark:text-red-400">{errors.name}</span>}
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[12px] text-neutral-700">Your Email</span>
+              <input
+                type="text"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="What's your email?"
+                className="bg-surface border border-divider px-3 py-2.5 text-sm text-ink placeholder:text-neutral-500 focus:outline-none focus:border-accent"
+              />
+              {errors.email && <span className="text-[11.5px] text-red-600 dark:text-red-400">{errors.email}</span>}
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[12px] text-neutral-700">Your Message</span>
+              <textarea
+                rows="5"
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="What would you like to say?"
+                className="bg-surface border border-divider px-3 py-2.5 text-sm text-ink placeholder:text-neutral-500 focus:outline-none focus:border-accent resize-y"
+              />
+              {errors.message && (
+                <span className="text-[11.5px] text-red-600 dark:text-red-400">{errors.message}</span>
+              )}
+            </label>
+
+            <button
+              type="submit"
+              disabled={sending}
+              className="mt-1.5 font-heading font-semibold text-sm bg-accent text-white py-2.5 hover:bg-accent-600 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+            >
+              {sending ? "Sending…" : "Send"}
+            </button>
+          </form>
+        )}
       </motion.div>
-      <motion.div variants={slideIn("right", "tween", 0.2, 1)} className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]">
 
-        <EarthCanvas />
-
+      <motion.div
+        variants={fadeIn("right", "tween", 0.1, 1)}
+        className="flex flex-col pt-6 sm:pt-8"
+      >
+        <div ref={globeRef} className="relative w-full h-[380px] sm:h-[460px]">
+          {globeInView && <EarthCanvas />}
+        </div>
+        <div className="flex flex-col gap-3.5 text-[14.5px] mt-2">
+          <div>
+            <span className="font-semibold text-ink">Email</span>
+            <br />
+            <a href="mailto:patz.masanja@gmail.com" className="text-accent-700">
+              patz.masanja@gmail.com
+            </a>
+          </div>
+          <div>
+            <span className="font-semibold text-ink">Phone</span>
+            <br />
+            <span className="text-neutral-800">+255 753 685 074</span>
+          </div>
+          <div>
+            <span className="font-semibold text-ink">Location</span>
+            <br />
+            <span className="text-neutral-800">Dar es Salaam, TZ · Remote (GMT+3)</span>
+          </div>
+          <div>
+            <span className="font-semibold text-ink">Elsewhere</span>
+            <br />
+            <a href="https://github.com/PatzPaul" className="text-accent-700">
+              GitHub
+            </a>{" "}
+            ·{" "}
+            <a href="https://linkedin.com/in/patzpaul" className="text-accent-700">
+              LinkedIn
+            </a>
+          </div>
+        </div>
       </motion.div>
     </div>
   );
 };
 
-export default SectionWrapper(Contact, "");
+export default SectionWrapper(Contact, "contact");
