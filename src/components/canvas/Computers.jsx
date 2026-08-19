@@ -4,9 +4,7 @@ import { Canvas } from "@react-three/fiber";
 
 import CanvasLoader from "../Loader";
 
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
-
-// ... rest of the imports
+import { Center, OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 const Computers = ({ isMobile }) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
@@ -23,12 +21,15 @@ const Computers = ({ isMobile }) => {
         castShadow
         shadow-mapSize={1024}
       />
-      <primitive
-        object={computer.scene}
-        scale={isMobile ? 0.55 : 0.62}
-        position={isMobile ? [0, -1.9, -2.2] : [0, -2.1, -1.5]}
-        rotation={[-0.01, -0.2, -0.1]}
-      />
+      {/* Center on actual geometry bounds instead of hand-tuned offsets —
+          keeps the model framed correctly at any container aspect ratio. */}
+      <Center bottom>
+        <primitive
+          object={computer.scene}
+          scale={isMobile ? 0.55 : 0.62}
+          rotation={[-0.01, -0.2, -0.1]}
+        />
+      </Center>
     </mesh>
   );
 };
