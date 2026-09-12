@@ -10,7 +10,7 @@ import { fadeIn } from "../utils/motion";
 import useInView from "../hooks/useInView";
 
 const EMAILJS_SERVICE_ID = "service_iu4kcqe";
-const EMAILJS_TEMPLATE_ID = "template_zxdrdak";
+const EMAILJS_TEMPLATE_ID = "template_g3vapaq";
 const EMAILJS_PUBLIC_KEY = "756zF94JZbZfdzzhV";
 
 // Stable reference — passed as an effect dependency in useInView.

@@ -75,7 +75,7 @@ const Navbar = () => {
           className="font-heading font-semibold text-[17px] text-ink"
           onClick={() => setMobileOpen(false)}
         >
-          Masanja <span className="text-accent-700">/ Patrick</span>
+          Masanja <span className="text-accent-700">| Patrick</span>
         </a>
 
         <div className="flex items-center gap-6">

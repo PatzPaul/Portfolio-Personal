@@ -122,6 +122,13 @@ h6 {
   right: -6px;
 }
 
+/* — dotted grid texture: subtle "graph paper" fill for skill-tile
+   backgrounds, tinted via currentColor + opacity on the element itself — */
+.dot-grid {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
 /* — hero status dot — */
 @keyframes wf-pulse {
   0%,
