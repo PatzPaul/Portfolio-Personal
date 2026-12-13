@@ -1,5 +1,7 @@
 import { carrent, healthcare } from "../assets";
 
+export const workUrl = "https://work.patzpaul.com";
+
 export const navLinks = [
   { id: "about", title: "About" },
   { id: "experience", title: "Experience" },
@@ -32,13 +34,13 @@ const skillClusters = [
 
 const experiences = [
   {
-    title: "Solutions Architect",
+    title: "Cloud Solutions Architect",
     company_name: "Baridi Baridi",
     location: "Dar es Salaam, TZ",
-    date: "Feb 2023 – Present",
+    date: "Jan 2023 – Present",
     points: [
-      "Own BaridiOS end to end — a multi-tenant ERP replacing Zoho One, now supporting 980+ assets and 794 customers",
-      "Architected multi-region AWS infrastructure managed as code with Terraform; secured it with pfSense, WAF, and Keycloak",
+      "Led design and build of BaridiOS, an in-house multi-tenant platform (SSO, CRM, helpdesk, assets) replacing Zoho One, for a cooling-as-a-service business serving 1,000+ business owners and 6,000+ active assets (up from ~600)",
+      "Architected multi-region AWS managed as code with Terraform; Keycloak 25 SSO across 4 apps with a no-downtime move between domains; 8 Lambda functions",
       "Found ~$129/month in recoverable AWS spend during a routine infra audit; lead a team of 5+ engineers",
     ],
   },

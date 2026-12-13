@@ -1,4 +1,4 @@
-import { navLinks } from "../constants";
+import { navLinks, workUrl } from "../constants";
 
 const Footer = () => (
   <footer className="border-t border-divider px-6 py-6">
@@ -10,6 +10,9 @@ const Footer = () => (
             {link.title}
           </a>
         ))}
+        <a href={workUrl} className="hover:text-ink font-semibold">
+          Work with me
+        </a>
       </div>
     </div>
   </footer>

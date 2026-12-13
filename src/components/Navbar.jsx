@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { navLinks } from "../constants";
+import { navLinks, workUrl } from "../constants";
 
 const sectionIds = ["hero", ...navLinks.map((link) => link.id)];
 
@@ -87,6 +87,13 @@ const Navbar = () => {
             ))}
           </ul>
 
+          <a
+            href={workUrl}
+            className="hidden sm:inline-flex font-heading font-semibold text-sm bg-accent text-white px-4 py-1.5 hover:bg-accent-600 transition-colors"
+          >
+            Work with me
+          </a>
+
           <ThemeToggle />
 
           <button
@@ -123,6 +130,12 @@ const Navbar = () => {
               {link.title}
             </a>
           ))}
+          <a
+            href={workUrl}
+            className="px-6 py-3.5 font-heading text-sm font-semibold text-accent-700"
+          >
+            Work with me →
+          </a>
         </div>
       )}
     </nav>

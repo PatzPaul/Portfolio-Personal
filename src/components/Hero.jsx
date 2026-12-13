@@ -1,5 +1,6 @@
 import styles from "../styles";
 import { ComputersCanvas } from "./canvas";
+import { workUrl } from "../constants";
 
 const Hero = () => {
   return (
@@ -11,7 +12,7 @@ const Hero = () => {
         <div className="flex items-center gap-2">
           <span className="wf-dot w-2 h-2 bg-accent" />
           <span className="font-heading font-semibold text-[12px] tracking-[0.1em] uppercase text-accent-700">
-            Forward Deployed Engineer · DevOps &amp; Infrastructure
+            Solutions Architect · DevOps &amp; Infrastructure
           </span>
         </div>
 
@@ -19,14 +20,20 @@ const Hero = () => {
 
         <p className={styles.heroSubText}>
           I design and run the infrastructure that production businesses
-          depend on — from multi-region AWS to the ERP that tracks 980+
-          assets. Lately, folding ML into the stack.
+          depend on — from multi-region AWS to the platform behind
+          6,000+ active assets. Lately, folding ML into the stack.
         </p>
 
         <div className="flex gap-3 mt-1.5">
           <a
-            href="#projects"
+            href={workUrl}
             className="inline-flex items-center justify-center font-heading font-semibold text-sm bg-accent text-white px-5 py-2.5 hover:bg-accent-600 transition-colors"
+          >
+            Work with me
+          </a>
+          <a
+            href="#projects"
+            className="inline-flex items-center justify-center font-heading font-semibold text-sm border border-divider text-ink px-5 py-2.5 hover:bg-ink/5 transition-colors"
           >
             View Projects
           </a>
