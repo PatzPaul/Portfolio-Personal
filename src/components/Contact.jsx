@@ -11,6 +11,7 @@ import useInView from "../hooks/useInView";
 
 const EMAILJS_SERVICE_ID = "service_iu4kcqe";
 const EMAILJS_TEMPLATE_ID = "template_g3vapaq";
+const API_BASE = "https://api.patzpaul.com";
 const EMAILJS_PUBLIC_KEY = "756zF94JZbZfdzzhV";
 
 // Stable reference — passed as an effect dependency in useInView.
@@ -36,7 +37,11 @@ const Contact = () => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const [honey, setHoney] = useState("");
+
+  // The API stores the message as a lead in the CRM (api.patzpaul.com). EmailJS stays as a backup
+  // notification and as a fallback if the API is unreachable, so no message is lost.
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = validate(form);
     setErrors(nextErrors);
@@ -44,31 +49,44 @@ const Contact = () => {
 
     setSending(true);
 
-    emailjs
-      .send(
+    let stored = false;
+    try {
+      const res = await fetch(`${API_BASE}/v1/enquiry`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email.trim(),
+          message: form.message,
+          website: honey,
+          source: "portfolio contact",
+        }),
+      });
+      stored = res.ok;
+    } catch (error) {
+      console.error(error);
+    }
+
+    let mailed = false;
+    try {
+      await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "Patrick",
-          from_email: form.email,
-          to_email: "patz.masanja@gmail.com",
-          message: form.message,
-        },
+        { from_name: form.name, to_name: "Patrick", from_email: form.email, to_email: "patz.masanja@gmail.com", message: form.message },
         EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setSending(false);
-          setSent(true);
-          setForm({ name: "", email: "", message: "" });
-        },
-        (error) => {
-          setSending(false);
-          console.error(error);
-          setErrors((prev) => ({ ...prev, message: "Something went wrong — try again." }));
-        }
       );
+      mailed = true;
+    } catch (error) {
+      console.error(error);
+    }
+
+    setSending(false);
+    if (stored || mailed) {
+      setSent(true);
+      setForm({ name: "", email: "", message: "" });
+    } else {
+      setErrors((prev) => ({ ...prev, message: "Something went wrong — try again." }));
+    }
   };
 
   return (
@@ -89,6 +107,7 @@ const Contact = () => {
           </BlueprintCard>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+            <input type="text" name="website" value={honey} onChange={(e) => setHoney(e.target.value)} tabIndex="-1" autoComplete="off" aria-hidden="true" className="hidden" />
             <label className="flex flex-col gap-1.5">
               <span className="text-[12px] text-neutral-700">Your Name</span>
               <input
