@@ -55,7 +55,7 @@ const experiences = [
   },
   {
     title: "DevOps Practitioner",
-    company_name: "AWS Ontario User Group",
+    company_name: "AWS User Groups (Ontario & Kenya)",
     location: "Remote",
     date: "Jan 2022 – Jun 2022",
     points: [
