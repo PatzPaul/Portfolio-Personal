@@ -43,6 +43,12 @@ const Hero = () => {
           >
             Get in Touch
           </a>
+          <a
+            href="https://wa.me/255753685074?text=Hello%20Patrick%2C%20I%27d%20like%20to%20ask%20about%20an%20infrastructure%20health%20audit."
+            className="inline-flex items-center justify-center font-heading font-semibold text-sm border border-divider text-ink px-5 py-2.5 hover:bg-ink/5 transition-colors"
+          >
+            WhatsApp
+          </a>
         </div>
       </div>
 
