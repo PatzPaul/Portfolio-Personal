@@ -4,7 +4,7 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%
 
 // Decodes `text` left to right once, when it first appears on screen.
 // The real text always stays in the page (invisible layer) for search engines, link previews and screen readers.
-export default function ScrambleText({ text, as: Tag = "span", duration = 900, className = "" }) {
+export default function ScrambleText({ text, as: Tag = "span", duration = 1100, className = "" }) {
   const [shown, setShown] = useState(text);
   const ref = useRef(null);
 
