@@ -1,6 +1,7 @@
 import styles from "../styles";
 import { ComputersCanvas } from "./canvas";
 import { workUrl } from "../constants";
+import ScrambleText from "./ScrambleText";
 
 const Hero = () => {
   return (
@@ -12,11 +13,13 @@ const Hero = () => {
         <div className="flex items-center gap-2">
           <span className="wf-dot w-2 h-2 bg-accent" />
           <span className="font-heading font-semibold text-[12px] tracking-[0.1em] uppercase text-accent-700">
-            Solutions Architect · DevOps &amp; Infrastructure
+            <ScrambleText text="Solutions Architect · DevOps & Infrastructure" duration={1100} />
           </span>
         </div>
 
-        <h1 className={styles.heroHeadText}>Patrick Paul Masanja</h1>
+        <h1 className={styles.heroHeadText}>
+          <ScrambleText text="Patrick Paul Masanja" />
+        </h1>
 
         <p className={styles.heroSubText}>
           I design and run the infrastructure that production businesses
