@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { navLinks, workUrl } from "../constants";
+import ScrambleText from "./ScrambleText";
 
 const sectionIds = ["hero", ...navLinks.map((link) => link.id)];
 
@@ -75,14 +76,15 @@ const Navbar = () => {
           className="font-heading font-semibold text-[17px] text-ink"
           onClick={() => setMobileOpen(false)}
         >
-          Masanja <span className="text-accent-700">| Patrick</span>
+          <ScrambleText text="Masanja" />{" "}
+          <span className="text-accent-700">| <ScrambleText text="Patrick" /></span>
         </a>
 
         <div className="flex items-center gap-6">
           <ul className="hidden sm:flex flex-row gap-7">
             {navLinks.map((link) => (
               <li key={link.id} className={linkClass(link.id)}>
-                <a href={`#${link.id}`}>{link.title}</a>
+                <a href={`#${link.id}`}><ScrambleText text={link.title} /></a>
               </li>
             ))}
           </ul>
@@ -91,7 +93,7 @@ const Navbar = () => {
             href={workUrl}
             className="hidden sm:inline-flex font-heading font-semibold text-sm bg-accent text-white px-4 py-1.5 hover:bg-accent-600 transition-colors"
           >
-            Work with me
+            <ScrambleText text="Work with me" />
           </a>
 
           <ThemeToggle />

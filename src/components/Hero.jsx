@@ -13,7 +13,7 @@ const Hero = () => {
         <div className="flex items-center gap-2">
           <span className="wf-dot w-2 h-2 bg-accent" />
           <span className="font-heading font-semibold text-[12px] tracking-[0.1em] uppercase text-accent-700">
-            <ScrambleText text="Solutions Architect · DevOps & Infrastructure" duration={1100} />
+            <ScrambleText text="Solutions Architect · DevOps & Infrastructure" duration={1300} />
           </span>
         </div>
 
