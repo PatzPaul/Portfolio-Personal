@@ -84,7 +84,7 @@ const Navbar = () => {
           <ul className="hidden sm:flex flex-row gap-7">
             {navLinks.map((link) => (
               <li key={link.id} className={linkClass(link.id)}>
-                <a href={`#${link.id}`}><ScrambleText text={link.title} /></a>
+                <a href={`#${link.id}`}>{link.title}</a>
               </li>
             ))}
           </ul>
@@ -93,7 +93,7 @@ const Navbar = () => {
             href={workUrl}
             className="hidden sm:inline-flex font-heading font-semibold text-sm bg-accent text-white px-4 py-1.5 hover:bg-accent-600 transition-colors"
           >
-            <ScrambleText text="Work with me" />
+            Work with me
           </a>
 
           <ThemeToggle />
